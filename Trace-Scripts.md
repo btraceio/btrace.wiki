@@ -1,6 +1,6 @@
 # Trace scripts
 
-Trace scripts define what and how should be traced. They are ordinary annotated java classes. The [annotations](https://bitbucket.org/jbachorik/btrace2/wiki/BTrace%20Annotations) specify where the instrumentation should be placed and what data should be made available to the trace actions.
+Trace scripts define what and how should be traced. They are ordinary annotated java classes. The [annotations](BTrace-Annotations) specify where the instrumentation should be placed and what data should be made available to the trace actions.
 
 ## Script Elements
 
