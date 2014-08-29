@@ -6,7 +6,7 @@ Safe, dynamic tracing tool for Java. BTrace works by dynamically (bytecode) inst
 
 To start, type `btrace <PID> AllMethods.java` with the <PID> being a PID of any java application.
 
-This sample [trace script] (*AllMethods.java*)  will instrument all the methods of all the classes from javax.swing.* packages and the instrumentation will print out the full class and method name upon entering any such instrumented method.
+This sample [trace script] will instrument all the methods of all the classes from javax.swing.* packages and the instrumentation will print out the full class and method name upon entering any such instrumented method.
 
 All the output will go to *stdout*.
 
