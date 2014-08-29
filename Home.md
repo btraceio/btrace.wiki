@@ -6,7 +6,7 @@ Safe, dynamic tracing tool for Java. BTrace works by dynamically (bytecode) inst
 
 To start, type `btrace <PID> AllMethods.java` with the <PID> being a PID of any java application.
 
-This sample [trace script] will instrument all the methods of all the classes from javax.swing.* packages and the instrumentation will print out the full class and method name upon entering any such instrumented method.
+This sample [trace script](Trace-Scripts) will instrument all the methods of all the classes from javax.swing.* packages and the instrumentation will print out the full class and method name upon entering any such instrumented method.
 
 All the output will go to *stdout*.
 
@@ -73,6 +73,6 @@ The agent takes a list of comma separated arguments.
 * **scriptOutputFile** - the path to a file the btrace agent will store its output
 * **script** - comma separated list of tracing scripts to be run at the agent startup; this argument **MUST** be the last one in the argument list
 
-The scripts to be run must have already been compiled to bytecode (a *.class* file) by [btracec].
+The scripts to be run must have already been compiled to bytecode (a *.class* file) by [btracec](btracec).
 
-When no custom agent arguments are required the [btracer] utility script may be used instead.
+When no custom agent arguments are required the [btracer](btracer) utility script may be used instead.
