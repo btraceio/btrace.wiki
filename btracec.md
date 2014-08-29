@@ -1,6 +1,6 @@
 # btracec
 
-**btracec** is a command for compiling the [trace scripts](https://bitbucket.org/jbachorik/btrace2/wiki/Trace%20Scripts) down to class files.
+**btracec** is a command for compiling the [trace scripts](Trace-Scripts) down to class files.
 
 The syntax is
 
