@@ -94,6 +94,7 @@ See sample [MemAlerter.java](https://github.com/jbachorik/btrace/blob/master/sam
 
 * **namespace_name** is an arbitrary namespace name in the form of a java package
 * **probe_name** is an arbitrary probe name
+
 ***
 
 @OnProbe probe specifications are mapped to one or more @OnMethod specifications by the BTrace VM agent. Currently, this mapping is done using a XML probe descriptor file [accessed by the BTrace agent]. Refer to the sample SocketTracker1.java and associated probe descriptor file java.net.socket.xml. 
