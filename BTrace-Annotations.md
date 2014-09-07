@@ -56,7 +56,7 @@ BTrace method annotated by this annotation is called when any exception is throw
 
 ***
 
-Refer to the sample ProbeExit.java.
+Refer to the sample [ProbeExit.java](https://github.com/jbachorik/btrace/blob/master/samples/ProbeExit.java).
 
 ***
 
@@ -73,7 +73,7 @@ Refer to the sample ProbeExit.java.
 
 BTrace methods annotated by this annotation are called when BTrace client sends an "event". Client may send an event based on some form of user request to send (like pressing Ctrl-C or a GUI menu). String value may used as the name of the event. This way certain tracing actions can be executed whenever an external event "fires". 
 
-As of now, the command line BTrace client sends "events" whenever use presses Ctrl-C (SIGINT). On SIGINT, a console menu is shown to send an event or exit the client [which is the default for SIGINT]. Refer to the sample HistoOnEvent.java
+As of now, the command line BTrace client sends "events" whenever use presses Ctrl-C (SIGINT). On SIGINT, a console menu is shown to send an event or exit the client [which is the default for SIGINT]. Refer to the sample [HistoOnEvent.java](https://github.com/jbachorik/btrace/blob/master/samples/HistoOnEvent.java)
 
 ***
 
