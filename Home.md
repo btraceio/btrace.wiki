@@ -10,7 +10,7 @@ This sample [trace script](Trace-Scripts) (*AllMethods.java*) will instrument al
 
 All the output will go to *stdout*.
 
-While the script is active you can press **Ctrl-o** to bring up the BTrace console menu.
+While the script is active you can press **Ctrl-c** to bring up the BTrace console menu.
 
 *Fig.1 - AllMethods.java*
 ```
