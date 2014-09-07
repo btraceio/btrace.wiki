@@ -106,7 +106,8 @@ When running this sample, this xml file needs to be copied in the directory wher
 ## Argument Annotations
 
 ### `@ProbeMethodName`
-> used to mark the handler method argument taking the name of the currently intercepted method
+> used to mark the handler method argument taking the name of the currently intercepted method.
+> Applicable only in methods annotated by **@OnMethod**
 
 `@ProbeMethodName([fqn=(true|false)]?)`
 
