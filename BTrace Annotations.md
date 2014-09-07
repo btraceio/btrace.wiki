@@ -1,6 +1,7 @@
 # BTrace Annotations
 
-## `@OnMethod`
+## Method Annotations
+### `@OnMethod`
 > used to specify target class(es), target method(s) and "location(s)" within the method(s)
 
 ***
@@ -27,7 +28,7 @@ There is another way to abstractly specify traced class(es) and method(s). Trace
 
 ***
 
-## `@OnTimer` 
+### `@OnTimer` 
 
 > used to specify tracing actions that have to run periodically once every N milliseconds
 
@@ -42,7 +43,7 @@ Time period is specified as long "value" property of this annotation. Refer to t
 
 ***
 
-## `@OnError` 
+### `@OnError` 
 > used to specify actions that are run whenever any exception is thrown by tracing actions of some other probe
 
 ***
@@ -51,7 +52,7 @@ BTrace method annotated by this annotation is called when any exception is throw
 
 ***
 
-## `@OnExit` 
+### `@OnExit` 
 > used to specify actions that are run when BTrace code calls "exit(int)" built-in function to finish the tracing "session"
 
 ***
@@ -60,7 +61,7 @@ Refer to the sample [ProbeExit.java](https://github.com/jbachorik/btrace/blob/ma
 
 ***
 
-## `@OnEvent` 
+### `@OnEvent` 
 > used to associate tracing methods with "external" events send by BTrace client. 
 
 ***
@@ -77,7 +78,7 @@ As of now, the command line BTrace client sends "events" whenever use presses Ct
 
 ***
 
-## `@OnLowMemory`
+### `@OnLowMemory`
 > used to trace memory threshold exceed event
 
 ***
@@ -86,10 +87,10 @@ See sample [MemAlerter.java](https://github.com/jbachorik/btrace/blob/master/sam
 
 ***
 
-## `@OnProbe` 
+### `@OnProbe` 
 > used to specify to avoid using implementation internal classes in BTrace scripts 
 
-`@OnProbe(namespace=[namespace_name], name=[probe_name])`
+`@OnProbe(namespace=<namespace_name>, name=<probe_name>)`
 
 * **namespace_name** is an arbitrary namespace name in the form of a java package
 * **probe_name** is an arbitrary probe name
@@ -98,3 +99,14 @@ See sample [MemAlerter.java](https://github.com/jbachorik/btrace/blob/master/sam
 @OnProbe probe specifications are mapped to one or more @OnMethod specifications by the BTrace VM agent. Currently, this mapping is done using a XML probe descriptor file [accessed by the BTrace agent]. Refer to the sample SocketTracker1.java and associated probe descriptor file java.net.socket.xml. 
 
 When running this sample, this xml file needs to be copied in the directory where the target JVM runs (or fix probeDescPath option in btracer.bat to point to whereever the .xml file is).
+
+***
+
+## Argument Annotations
+
+### `@ProbeMethodName`
+> used to mark the handler method argument taking the name of the currently intercepted method
+
+`@ProbeMethodName([fqn=(true|false)]?)`
+
+* **fqn** signals that the **F**ull **Q**ualified **N**ame should be used instead of a simple name
