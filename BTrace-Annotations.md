@@ -109,4 +109,4 @@ When running this sample, this xml file needs to be copied in the directory wher
 
 `@ProbeMethodName([fqn=(true|false)]?)`
 
-* **fqn** signals that the **F**ull **Q**ualified **N**ame should be used instead of a simple name
+* **fqn** signals that the **Full Qualified Name** should be used instead of a simple name
