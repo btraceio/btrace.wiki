@@ -20,7 +20,7 @@
 
 ***
 
-An action method annotated by this annotation is called when the matching method(s) reaches specified the location. In OnMethod annotation, traced class name is specified by "clazz" property and traced method is specified by "method" property. "clazz" may be a fully qualified class name (like java.awt.Component or a regular expression specified within two forward slashes. Refer to the samples [NewComponent.java](https://github.com/jbachorik/btrace/blob/master/samples/NewComponent.java) and [Classload.java](https://github.com/jbachorik/btrace/blob/master/samples/ClassLoad.java).
+An action method annotated by this annotation is called when the matching method(s) reaches specified the location. In OnMethod annotation, traced class name is specified by "clazz" property and traced method is specified by "method" property. "clazz" may be a fully qualified class name (like java.awt.Component or a regular expression specified within two forward slashes. Refer to the samples [NewComponent.java](https://github.com/jbachorik/btrace/blob/master/samples/NewComponent.java) and [Classload.java](https://github.com/jbachorik/btrace/blob/master/samples/Classload.java).
 
 The regular expression can match zero or more classes in which case all matching classes are instrumented. For example /java\\.awt\\..+/ matches all classes in java.awt package. Also, method name can be a regular expression as well - matching zero or more methods. Refer to the sample [MultiClass.java](https://github.com/jbachorik/btrace/blob/master/samples/MultiClass.java). 
 
