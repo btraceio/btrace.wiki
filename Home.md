@@ -61,6 +61,7 @@ The syntax for starting an application with BTrace agent
 
 The agent takes a list of comma separated arguments.
 
+* **noServer** - don't start the socket server
 * **bootClassPath** - boot classpath to be used
 * **systemClassPath** - system classpath to be used
 * **debug** - turns on verbose debug messages (true/false)
