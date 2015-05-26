@@ -107,12 +107,61 @@ When running this sample, this xml file needs to be copied in the directory wher
 
 ***
 
+### `@Sampled`
+> enables [sampling](http://jbachorik.github.io/btrace/2015/02/sampled-profiling) for the annotated handler.
+> To be used in conjunction with **@OnMethod** annotation. 
+
+****
+
+`@Sampled([kind=<sampler_kind>[,mean=<number>])`
+* **<sampler_kind>** is one of Sampler.Const, Sampler.Adaptive and Sampler.None
+
 ## Argument Annotations
+
+### `@ProbeClassName`
+> used to mark the handler method argument taking the name of the class of the currently intercepted method.
+> Applicable only in methods annotated by **@OnMethod**
+
+****
 
 ### `@ProbeMethodName`
 > used to mark the handler method argument taking the name of the currently intercepted method.
 > Applicable only in methods annotated by **@OnMethod**
 
 `@ProbeMethodName([fqn=(true|false)]?)`
+
+* **fqn** signals that the **Full Qualified Name** should be used instead of a simple name; defaults to **false**
+
+****
+
+### `@Self`
+> denotes an argument used to access the enclosing instance of the currently intercepted method.
+> Using this annotation for a handler argument will effectively filter out all the otherwise matching static method (there is no instance to be used)
+
+****
+
+### `@Return`
+> an argument with this annotation will contain the return value of the currently intercepted method.
+> Applicable only for **location=@Location(Kind.RETURN)** and will cause only methods returning non-void values to be intercepted
+
+****
+
+### `@Duration`
+> the method execution duration will be provided in an argument annotated by *@Duration*.
+> Applicable only for **location=@Location(Kind.RETURN)** and **long** arguments
+
+****
+
+### `@TargetInstance`
+> this annotation will provide access to the instance the currently intercepted method is being invoked on (similar to **@Self**) but targets method calls or field access
+> Applicable for **location=@Location([Kind.CALL|Kind.FIELD_GET|Kind.FIELD_SET)** and non-static method calls or field access
+
+****
+
+### `@TargetMethodOrField`
+> this annotation will provide access to the name of a method being called or a field being accessed (similar to **@ProbeMethodName**) 
+> Applicable for **location=@Location([Kind.CALL|Kind.FIELD_GET|Kind.FIELD_SET)**
+
+`@TargetMethodOrField([fqn=(true|false)]?)`
 
 * **fqn** signals that the **Full Qualified Name** should be used instead of a simple name; defaults to **false**
