@@ -51,6 +51,8 @@ classpath is set of directories, jar files where BTrace searches for classes dur
 * **pid** is the process id of the traced Java program
 * **btrace-script** is the trace program. If it is a ".java", then it is compiled before submission. Or else, it is assumed to be pre-compiled [i.e., it has to be a .class] and submitted.
 
+Running `btrace -h` will print out the command usage help.
+
 ### Starting Application with BTrace
 
 In this mode BTrace is started even before the application startup code is run. This gives us chance to trace the code executed very early in the application's lifecycle.
@@ -70,9 +72,10 @@ The agent takes a list of comma separated arguments.
 * **dumpDir** - specifies the folder where the transformed classes will be dumped to
 * **stdout** - redirect the btrace output to stdout instead of writing it to an arbitrary file (true/false)
 * **probeDescPath** - the path to search for probe descriptor XMLs
+* **startupRetransform** - enable retransform of all the loaded classes at attach (true/false)
 * **scriptdir** - the path to a directory containing scripts to be run at the agent startup
 * **scriptOutputFile** - the path to a file the btrace agent will store its output
-* **script** - comma separated list of tracing scripts to be run at the agent startup; this argument **MUST** be the last one in the argument list
+* **script** - colon separated list of tracing scripts to be run at the agent startup
 
 The scripts to be run must have already been compiled to bytecode (a *.class* file) by [btracec](btracec).
 
