@@ -16,7 +16,7 @@ While the script is active you can press **Ctrl-c** to bring up the BTrace conso
 ```
 package samples;
 
-import com.sun.btrace.annotations.*;
+import org.openjdk.btrace.annotations.*;
 import static com.sun.btrace.BTraceUtils.*;
 
 /**
