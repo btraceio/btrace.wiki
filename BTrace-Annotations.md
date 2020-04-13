@@ -20,15 +20,15 @@
 
 ***
 
-An action method annotated by this annotation is called when the matching method(s) reaches specified the location. In OnMethod annotation, traced class name is specified by "clazz" property and traced method is specified by "method" property. "clazz" may be a fully qualified class name (like java.awt.Component or a regular expression specified within two forward slashes. Refer to the samples [NewComponent.java](https://github.com/jbachorik/btrace/blob/master/samples/NewComponent.java) and [Classload.java](https://github.com/jbachorik/btrace/blob/master/samples/Classload.java).
+An action method annotated by this annotation is called when the matching method(s) reaches specified the location. In OnMethod annotation, traced class name is specified by "clazz" property and traced method is specified by "method" property. "clazz" may be a fully qualified class name (like java.awt.Component or a regular expression specified within two forward slashes. Refer to the samples [NewComponent.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/NewComponent.java) and [Classload.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/Classload.java).
 
-The regular expression can match zero or more classes in which case all matching classes are instrumented. For example /java\\.awt\\..+/ matches all classes in java.awt package. Also, method name can be a regular expression as well - matching zero or more methods. Refer to the sample [MultiClass.java](https://github.com/jbachorik/btrace/blob/master/samples/MultiClass.java). 
+The regular expression can match zero or more classes in which case all matching classes are instrumented. For example /java\\.awt\\..+/ matches all classes in java.awt package. Also, method name can be a regular expression as well - matching zero or more methods. Refer to the sample [MultiClass.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/MultiClass.java). 
 
-There is another way to abstractly specify traced class(es) and method(s). Traced classes and methods may be specified by annotation. For example, if the "clazz" attribute is specified as @javax.jws.WebService BTrace will instrument all classes that are annotated by the WebService annotation. Similarly, method level annotations may be used to specify methods abstractly. Refer to the sample [WebServiceTracker.java](https://github.com/jbachorik/btrace/blob/master/samples/WebServiceTracker.java). 
+There is another way to abstractly specify traced class(es) and method(s). Traced classes and methods may be specified by annotation. For example, if the "clazz" attribute is specified as @javax.jws.WebService BTrace will instrument all classes that are annotated by the WebService annotation. Similarly, method level annotations may be used to specify methods abstractly. Refer to the sample [WebServiceTracker.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/WebServiceTracker.java). 
 
 It is also possible to combine regular expressions with annotations - like **@/com\\.acme\\..+/** matches any class that is annotated by any annotation that matches the given regular expression. 
 
-It is possible to match multiple classes by specifying super type. i.e., match all classes that are subtypes of a given super type. **+java.lang.Runnable** matches all classes implementing java.lang.Runnable interface. Refer to the sample [SubtypeTracer.java](https://github.com/jbachorik/btrace/blob/master/samples/SubTypeTracer.java).
+It is possible to match multiple classes by specifying super type. i.e., match all classes that are subtypes of a given super type. **+java.lang.Runnable** matches all classes implementing java.lang.Runnable interface. Refer to the sample [SubtypeTracer.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/SubTypeTracer.java).
 
 ***
 
@@ -61,7 +61,7 @@ BTrace method annotated by this annotation is called when any exception is throw
 
 ***
 
-Refer to the sample [ProbeExit.java](https://github.com/jbachorik/btrace/blob/master/samples/ProbeExit.java).
+Refer to the sample [ProbeExit.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/ProbeExit.java).
 
 ***
 
@@ -78,7 +78,7 @@ Refer to the sample [ProbeExit.java](https://github.com/jbachorik/btrace/blob/ma
 
 BTrace methods annotated by this annotation are called when BTrace client sends an "event". Client may send an event based on some form of user request to send (like pressing Ctrl-C or a GUI menu). String value may used as the name of the event. This way certain tracing actions can be executed whenever an external event "fires". 
 
-As of now, the command line BTrace client sends "events" whenever use presses Ctrl-C (SIGINT). On SIGINT, a console menu is shown to send an event or exit the client [which is the default for SIGINT]. Refer to the sample [HistoOnEvent.java](https://github.com/jbachorik/btrace/blob/master/samples/HistoOnEvent.java)
+As of now, the command line BTrace client sends "events" whenever use presses Ctrl-C (SIGINT). On SIGINT, a console menu is shown to send an event or exit the client [which is the default for SIGINT]. Refer to the sample [HistoOnEvent.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/HistoOnEvent.java)
 
 ***
 
@@ -87,7 +87,7 @@ As of now, the command line BTrace client sends "events" whenever use presses Ct
 
 ***
 
-See sample [MemAlerter.java](https://github.com/jbachorik/btrace/blob/master/samples/MemAlerter.java)
+See sample [MemAlerter.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/MemAlerter.java)
 
 ***
 
@@ -101,7 +101,7 @@ See sample [MemAlerter.java](https://github.com/jbachorik/btrace/blob/master/sam
 
 ***
 
-@OnProbe probe specifications are mapped to one or more @OnMethod specifications by the BTrace VM agent. Currently, this mapping is done using a XML probe descriptor file [accessed by the BTrace agent]. Refer to the sample [SocketTracker1.java](https://github.com/jbachorik/btrace/blob/master/samples/SocketTracker1.java) and associated probe descriptor file [java.net.socket.xml](https://github.com/jbachorik/btrace/blob/master/samples/java.net.socket.xml). 
+@OnProbe probe specifications are mapped to one or more @OnMethod specifications by the BTrace VM agent. Currently, this mapping is done using a XML probe descriptor file [accessed by the BTrace agent]. Refer to the sample [SocketTracker1.java](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/SocketTracker1.java) and associated probe descriptor file [java.net.socket.xml](https://github.com/jbachorik/btrace/blob/master/btrace-dist/src/main/resources/samples/java.net.socket.xml). 
 
 When running this sample, this xml file needs to be copied in the directory where the target JVM runs (or fix probeDescPath option in btracer.bat to point to whereever the .xml file is).
 
