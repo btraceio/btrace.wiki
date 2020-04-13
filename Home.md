@@ -16,8 +16,8 @@ While the script is active you can press **Ctrl-c** to bring up the BTrace conso
 ```
 package samples;
 
-import org.openjdk.btrace.annotations.*;
-import static com.sun.btrace.BTraceUtils.*;
+import org.openjdk.btrace.core.annotations.*;
+import static org.openjdk.btrace.core.BTraceUtils.*;
 
 /**
  * This script traces method entry into every method of 
