@@ -108,7 +108,7 @@ When running this sample, this xml file needs to be copied in the directory wher
 ***
 
 ### `@Sampled`
-> enables [sampling](http://jbachorik.github.io/btrace/2015/02/sampled-profiling) for the annotated handler.
+> enables [sampling](https://btraceio.github.io/btrace/2015/02/sampled-profiling) for the annotated handler.
 > To be used in conjunction with **@OnMethod** annotation. 
 
 ****
