@@ -1,11 +1,17 @@
-# btracer
+# `btracer`
 
-This is a helper script to start an application with btrace.
+`btracer` launches an application with a pre-compiled BTrace probe. Use it when the probe must be active from application startup.
 
-The syntax is
+```bash
+btracer [options] <script.class> <java-app-and-args>
+```
 
-`btracer <pre-compiled-btrace.class> <vm-arg> <application-args>`
+Examples:
 
-* **pre-compiled-btrace.class** the trace script compiled to bytecode via [btracec](btracec)
-* **vm-args** the VM arguments; eg. `-cp app.jar Main.class` or `-jar app.jar`
-* **application-args** the application specific arguments
+```bash
+btracec MyTrace.java
+btracer MyTrace.class java -jar myapp.jar
+btracer MyTrace.class java -cp app.jar com.example.Main arg1
+```
+
+Run `btracer -h` for the options supported by the installed distribution. See [Launcher Mode](https://github.com/btraceio/btrace/blob/develop/docs/GettingStarted.md#launcher-mode-btracer) for the current workflow.

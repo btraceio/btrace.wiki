@@ -1,27 +1,30 @@
-# Adaptive Instrumentation
+# Adaptive instrumentation
 
-BTrace supports adaptive instrumentation using a concept of instrumentation levels. Each probe can be marked (via annotation) with the minimum level for that particular probe to take effect. This way lightweight probes can run always, having the level set to 0, while some heavy weight probes can be restricted to level 100 and above.
+BTrace can gate probe handlers by instrumentation level. This lets a probe stay lightweight by default and enable more detailed handlers only when needed.
 
-The instrumentation level is adjustable in runtime and it can even be done from within a probe handler - allowing for certain trigger points to increase/decrease the instrumentation level.
+## Define levels
 
-## Specifying Instrumentation Level
-
-Desired instrumentation level of a particular probe is defined via `@Level` annotation. This annotation takes textual value in following format: [=,>,<,<=,>=]<number> - the equality and comparison signs having their usual meaning.
+Use `enableAt = @Level(...)` on `@OnMethod`:
 
 ```java
-// following probe will be active only if the instrumentation level is at least 100
-@Level("100") // @Level(">=100")
-// @Level("<100") @Level(">100") @Level("<=100") @Level("=100")
-@OnMethod(...)
-public void handler() {
-   ...
+@OnMethod(clazz = "com.example.Service", enableAt = @Level("=0"))
+public static void lightHandler() {
+  count();
+}
+
+@OnMethod(clazz = "com.example.Service", enableAt = @Level(">=1"))
+public static void detailedHandler() {
+  println(method);
 }
 ```
 
-## Adjusting Instrumentation Level
+## Change the active level
 
-Instrumentation level is adjusted by calling `BTraceUtils.setInstrumentationLevel(level)`. `BTraceUtils.getInstrumentationLevel()` can be used to query the current instrumentation level.
+Handlers can call:
 
-## Performance Benefits
+```java
+BTraceUtils.setInstrumentationLevel(1);
+int current = BTraceUtils.getInstrumentationLevel();
+```
 
-Inactive probe handlers will incur only the overhead of int comparison and branch jump - which is negligible compared to the cost of full probe handling. Take this with a grain of salt but the ballpark is microseconds for active probe vs. nanosecond(s) for inactive one.
+The [Quick Reference](https://github.com/btraceio/btrace/blob/develop/docs/QuickReference.md#level) documents level expressions. The [BTrace Tutorial](https://github.com/btraceio/btrace/blob/develop/docs/BTraceTutorial.md#lesson-9---instrumentation-levels) shows how to combine levels with events and sampling.

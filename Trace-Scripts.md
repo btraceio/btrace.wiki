@@ -1,34 +1,27 @@
 # Trace scripts
 
-Trace scripts define what and how should be traced. They are ordinary annotated java classes. The [annotations](BTrace-Annotations) specify where the instrumentation should be placed and what data should be made available to the trace actions.
+A trace script defines where BTrace instruments a target JVM and what it should report. Scripts are ordinary Java source with BTrace annotations, or short [flat-DSL oneliners](https://github.com/btraceio/btrace/blob/develop/docs/OnelinerGuide.md).
 
-## Script Elements
+## Classic Java probe
 
-### Probe Point
+```java
+@BTrace
+public class SlowMethods {
+  @OnMethod(clazz = "com.example.OrderService", method = "*")
+  public static void onEntry(@ProbeMethodName String method) {
+    println(method);
+  }
+}
+```
 
-"location" or "event" at which a set of tracing statements are executed. Probe point is "place" or "event" of interest where we want to execute some tracing statements.
+BTrace 3.0 uses `io.btrace` packages. In most scripts, imports are injected automatically; explicit imports are useful when using APIs outside the flat DSL.
 
-### Trace Actions or Actions
+## Probe locations
 
-Trace statements that are executed whenever a probe "fires".
+Common locations include method entry, return, error, calls, field access, timers, and lifecycle events. The [Quick Reference](https://github.com/btraceio/btrace/blob/develop/docs/QuickReference.md) lists the supported annotations and arguments.
 
-### Action Methods
+## Safety and overhead
 
-BTrace trace statements that are executed when a probe fires are defined inside a static method a class. Such methods are called "action" methods.
+BTrace verifies probes before submission and restricts what injected code can do. Keep probes narrow, prefer thresholds and sampling on hot paths, and detach when the question is answered. See [Performance](https://github.com/btraceio/btrace/blob/develop/docs/FAQ.md#whats-the-performance-impact-of-btrace) and [Troubleshooting](https://github.com/btraceio/btrace/blob/develop/docs/Troubleshooting.md).
 
-## Restrictions
-
-In order to ensure the safety of the injected code the following restrictions are enforced:
-
-* no new objects
-* no new arrays
-* no throwing exceptions
-* no catching exceptions
-* no arbitrary instance or static method calls - only the public static methods of available extension classes or methods declared in the same program may be called from a BTrace program
-* no outer, inner, nested or local classes
-* no synchronized blocks or synchronized methods
-* no loops (for, while, do..while)
-* no extending arbitrary class (super class has to be java.lang.Object)
-* no implementing interfaces
-* no assert statements
-* no class literals.
+For syntax, examples, and migration guidance, use the maintained [BTrace Tutorial](https://github.com/btraceio/btrace/blob/develop/docs/BTraceTutorial.md).

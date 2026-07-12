@@ -1,12 +1,16 @@
-# btracec
+# `btracec`
 
-**btracec** is a command for compiling the [trace scripts](Trace-Scripts) down to class files.
+`btracec` compiles and verifies a Java BTrace probe into a class file for startup-agent or launcher use.
 
-The syntax is
+```bash
+btracec [-cp <classpath>] [-d <directory>] <script.java> [...]
+```
 
-`btracec [-cp <classpath>] [-d <directory>] <one-or-more-BTrace-.java-files>`
+Examples:
 
-* **classpath** is the classpath used for compiling BTrace program(s). Default is "."
-* **directory** is the output directory where compiled .class files are stored. Default is ".".
+```bash
+btracec MyTrace.java
+btracec -d build/probes MyTrace.java
+```
 
-Rather than regular *javac* the BTrace compiler is used - causing the script to be validated at compile time and prevent reporting verify errors at runtime.
+For the current installation and agent workflow, see [Getting Started](https://github.com/btraceio/btrace/blob/develop/docs/GettingStarted.md#java-agent-mode-pre-compiled-scripts) and the [`btracec` Quick Reference](https://github.com/btraceio/btrace/blob/develop/docs/QuickReference.md#btracec).
