@@ -1,9 +1,9 @@
 # BTrace annotations
 
-BTrace 3.0 annotations live in `io.btrace.core.annotations`. The compiler usually injects this import automatically:
+Stable probes use `org.openjdk.btrace.core.annotations`:
 
 ```java
-import io.btrace.core.annotations.*;
+import org.openjdk.btrace.core.annotations.*;
 ```
 
 ## Common annotations
@@ -21,7 +21,7 @@ import io.btrace.core.annotations.*;
 | `@Duration` / `@Return` | Injects return duration or value at return/error locations. |
 | `@Self` / `@TargetInstance` | Injects the current or called instance where supported. |
 
-For the complete annotation reference, locations, filters, and argument rules, see the [Quick Reference](https://github.com/btraceio/btrace/blob/develop/docs/QuickReference.md) and [BTrace Tutorial](https://github.com/btraceio/btrace/blob/develop/docs/BTraceTutorial.md).
+For the complete annotation reference, locations, filters, and argument rules, see the [stable-release documentation](https://github.com/btraceio/btrace/tree/v2.2.6/docs).
 
 ## Example
 
@@ -40,5 +40,3 @@ public class SlowMethods {
   }
 }
 ```
-
-For source migration from BTrace 2.x, see the [2.x → 3.0 Migration Guide](https://github.com/btraceio/btrace/blob/develop/docs/Migration-2.x-to-3.0.md).

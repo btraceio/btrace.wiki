@@ -13,4 +13,4 @@ btracec MyTrace.java
 btracec -d build/probes MyTrace.java
 ```
 
-For the current installation and agent workflow, see [Getting Started](https://github.com/btraceio/btrace/blob/develop/docs/GettingStarted.md#java-agent-mode-pre-compiled-scripts) and the [`btracec` Quick Reference](https://github.com/btraceio/btrace/blob/develop/docs/QuickReference.md#btracec).
+For the stable installation and agent workflow, see the [BTrace Wiki](https://github.com/btraceio/btrace/wiki) and [BTrace 2.2.6 release](https://github.com/btraceio/btrace/releases/tag/v2.2.6).

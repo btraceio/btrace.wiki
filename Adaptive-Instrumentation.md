@@ -27,4 +27,4 @@ BTraceUtils.setInstrumentationLevel(1);
 int current = BTraceUtils.getInstrumentationLevel();
 ```
 
-The [Quick Reference](https://github.com/btraceio/btrace/blob/develop/docs/QuickReference.md#level) documents level expressions. The [BTrace Tutorial](https://github.com/btraceio/btrace/blob/develop/docs/BTraceTutorial.md#lesson-9---instrumentation-levels) shows how to combine levels with events and sampling.
+See the [stable-release documentation](https://github.com/btraceio/btrace/tree/v2.2.6/docs) for more information on level expressions, events, and sampling.
